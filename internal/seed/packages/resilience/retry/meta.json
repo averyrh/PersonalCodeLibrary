@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "resilience/retry",
+  "language": "go",
+  "category": "resilience",
+  "name": "retry",
+  "version": "1.0.0",
+  "title": "Context-Aware Exponential Backoff Retry",
+  "summary": "Generic retry helper with exponential backoff, optional jitter, permanent error short-circuiting, and injectable sleep/random hooks.",
+  "when_to_use": [
+    "Retrying transient network, RPC, or I/O calls with context cancellation",
+    "Applying capped exponential backoff with optional jitter",
+    "Testing retry timing deterministically via injectable Sleep and RandFloat64 hooks"
+  ],
+  "when_not_to_use": [
+    "Non-idempotent operations without deduplication keys",
+    "Workflows requiring distributed queues or circuit breakers"
+  ],
+  "tags": ["retry", "backoff", "jitter", "resilience", "context", "generics"],
+  "stability": "stable",
+  "invariants": [
+    "Respects context cancellation before each attempt and during sleep",
+    "Short-circuits immediately when fn returns a Permanent error",
+    "Never panics or uses global mutable state"
+  ],
+  "go": {
+    "package_name": "retry",
+    "import_path": "pcl.local/library/pkg/resilience/retry",
+    "min_go_version": "1.22",
+    "stdlib_only": true,
+    "internal_deps": [],
+    "external_deps": []
+  }
+}

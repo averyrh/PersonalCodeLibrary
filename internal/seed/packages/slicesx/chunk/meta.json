@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "slicesx/chunk",
+  "language": "go",
+  "category": "slicesx",
+  "name": "chunk",
+  "version": "1.0.0",
+  "title": "Slice Chunking Helpers",
+  "summary": "Splits any slice into fixed-size sub-slices either eagerly or lazily via iter.Seq with explicit error handling for non-positive sizes.",
+  "when_to_use": [
+    "Batching API requests, database inserts, or worker jobs into fixed-size groups",
+    "Streaming slice batches lazily with iter.Seq to avoid extra slice header allocations"
+  ],
+  "when_not_to_use": [
+    "Partitioning slices by a dynamic predicate rather than a fixed size",
+    "Mutating or copying sub-slices independently without slicing"
+  ],
+  "tags": ["slices", "chunk", "batch", "iter", "generics"],
+  "stability": "stable",
+  "invariants": [
+    "Returns an explicit error when size <= 0 and never panics",
+    "Preserves element order and original slice backing array",
+    "Returns nil slice for empty input"
+  ],
+  "go": {
+    "package_name": "chunk",
+    "import_path": "pcl.local/library/pkg/slicesx/chunk",
+    "min_go_version": "1.23",
+    "stdlib_only": true,
+    "internal_deps": [],
+    "external_deps": []
+  }
+}
